@@ -9,7 +9,7 @@ MQTT_TOPIC_SPEED = "obd/speed"
 MQTT_TOPIC_RPM = "obd/rpm"
 
 # Setup MQTT client
-client = mqtt.Client("obd_publisher")
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="obd_publisher")
 client.connect(MQTT_BROKER, MQTT_PORT, 60)
 
 # Connect to OBD-II interface (auto-detect)
